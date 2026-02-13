@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Four Venellois - Pizzeria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(90deg, #000, #333);
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    header img {
+      height: 60px;
+    }
+    header h1 {
+      font-size: 1.8rem;
+      margin: 0;
+    }
+    .highlight {
+      color: #E74C3C;
+    }
+    nav {
+      background: #222;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s, transform 0.3s;
+    }
+    nav a:hover {
+      color: #F39C12;
+      transform: translateY(-2px);
+    }
+    .color-strip {
+      height: 6px;
+      background: linear-gradient(90deg, #E74C3C, #F39C12, #27AE60, #3498DB);
+    }
+    .section {
+      padding: 4rem 1rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+    h2 {
+      border-left: 6px solid #E74C3C;
+      padding-left: 1rem;
+      margin-bottom: 2.5rem;
+      color: #000;
+      font-size: 2rem;
+    }
+    .pizza-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .pizza-item {
+      background: linear-gradient(135deg, #fff, #fff0ee);
+      border: 2px solid #ddd;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .pizza-item:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      border-color: #E74C3C;
+    }
+    .order-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 400px;
+      margin: 2rem auto;
+      background: linear-gradient(135deg, #fff, #eefaf0);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .order-form input, .order-form select, .order-form button {
+      padding: 0.8rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .order-form button {
+      background: #27AE60;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .order-form button:hover {
+      background: #1e874b;
+    }
+    .adresse {
+      background: linear-gradient(135deg, #fff, #eaf2f9);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 500px;
+      margin: auto;
+      font-size: 1.1rem;
+    }
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      display: none;
+      z-index: 2000;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 2rem;
+      max-width: 400px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    .close-btn {
+      margin-top: 1.5rem;
+      background: #E74C3C;
+      color: #fff;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+    .close-btn:hover {
+      background: #c0392b;
+    }
+    footer {
+      background: linear-gradient(90deg, #000, #222);
+      color: #fff;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 4rem;
+      font-size: 0.95rem;
+    }
+    @media(max-width: 600px) {
+      header h1 {
+        font-size: 1.4rem;
+      }
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .section {
+        padding: 2rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Logo Le Four Venellois">
+    <h1>Le Four <span class="highlight">Venellois</span></h1>
+  </header>
+  <div class="color-strip"></div>
+
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#commande">Commander</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="menu" class="section">
+    <h2>Notre Carte</h2>
+    <div class="pizza-list" id="pizzaList"></div>
+  </section>
+
+  <section id="commande" class="section">
+    <h2>Commander en ligne</h2>
+    <form class="order-form" id="commandeForm">
+      <input type="text" name="nom" placeholder="Nom" required>
+      <input type="tel" name="telephone" placeholder="Téléphone" required>
+      <select name="pizza" required>
+        <option value="">Sélectionnez votre pizza</option>
+      </select>
+      <button type="submit">Valider la commande</button>
+    </form>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact & Adresse</h2>
+    <div class="adresse">
+      <p><strong>Adresse :</strong> 13770 Venelles, France</p>
+      <p><strong>Téléphone :</strong> 06 00 00 00 00</p>
+      <p><strong>Horaires :</strong> Tous les jours de 18h à 22h</p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2024 Le Four Venellois - Tous droits réservés
+  </footer>
+
+  <div class="modal" id="pizzaModal">
+    <div class="modal-content">
+      <h3 id="modalTitle"></h3>
+      <p id="modalIngredients"></p>
+      <button class="close-btn" onclick="closeModal()">Fermer</button>
+    </div>
+  </div>
+
+  <div class="modal" id="confirmationModal">
+    <div class="modal-content">
+      <h3>Merci pour votre commande !</h3>
+      <p>Nous vous contacterons très rapidement pour confirmation.</p>
+      <button class="close-btn" onclick="closeModal()">Fermer</button>
+    </div>
+  </div>
+
+  <script>
+    const pizzas = [
+      { nom: "Fromage", ingredients: "Base Emmental", allergenes: "Lait" },
+      { nom: "Champignon", ingredients: "Base Champignon frais, Emmental", allergenes: "Lait" },
+      { nom: "Margherita", ingredients: "Base Mozzarella di Bufala", allergenes: "Lait" },
+      { nom: "Lardon", ingredients: "Lardon, Emmental", allergenes: "Lait" },
+      { nom: "Chèvre-Miel", ingredients: "Base Chèvre, Emmental, Miel", allergenes: "Lait" },
+      { nom: "Jambon", ingredients: "Jambon du Boucher, Emmental", allergenes: "Lait" },
+      { nom: "Napolitaine", ingredients: "Anchois de Collioure, Mozzarella di Bufala", allergenes: "Poisson, Lait" },
+      { nom: "Chorizo", ingredients: "Chorizo, Emmental", allergenes: "Lait" },
+      { nom: "Royale", ingredients: "Jambon du Boucher, Champignons frais, Emmental", allergenes: "Lait" },
+      { nom: "Quatro", ingredients: "Chèvre, Brousse, Mozzarella, Emmental", allergenes: "Lait" },
+      { nom: "La Carbonara", ingredients: "Lard fumé, Parmesan, Emmental, Œufs", allergenes: "Lait, Œufs" },
+      { nom: "La Provençale", ingredients: "Pesto, Roquette, Tomate fraîche, Mozzarella di Bufala", allergenes: "Lait, Fruits à coque" },
+      { nom: "La Tartiflette", ingredients: "Crème, pommes de terre, reblochon, lardons, oignons", allergenes: "Lait" },
+      { nom: "La Nordique", ingredients: "Crème, saumon fumé, mozzarella, aneth", allergenes: "Lait, Poisson" }
+    ];
+
+    const pizzaList = document.getElementById('pizzaList');
+    const select = document.querySelector('select');
+
+    pizzas.forEach(pizza => {
+      const div = document.createElement('div');
+      div.className = 'pizza-item';
+      div.innerHTML = `<strong>${pizza.nom}</strong>`;
+      div.onclick = () => showModal(pizza);
+      pizzaList.appendChild(div);
+
+      const option = document.createElement('option');
+      option.value = pizza.nom;
+      option.innerText = pizza.nom;
+      select.appendChild(option);
+    });
+
+    function showModal(pizza) {
+      document.getElementById('modalTitle').innerText = pizza.nom;
+      document.getElementById('modalIngredients').innerText = `Ingrédients : ${pizza.ingredients}\nAllergènes : ${pizza.allergenes}`;
+      document.getElementById('pizzaModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('pizzaModal').style.display = 'none';
+      document.getElementById('confirmationModal').style.display = 'none';
+    }
+
+    const form = document.getElementById('commandeForm');
+   form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const nom = form.elements['nom'].value;
+  const telephone = form.elements['telephone'].value;
+  const pizza = form.elements['pizza'].value;
+
+  const commande = { nom, telephone, pizza };
+
+  try {
+    const response = await fetch('http://localhost:3000/api/commande', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(commande)
+    });
+
+    if (response.ok) {
+      document.getElementById('confirmationModal').style.display = 'flex';
+      form.reset();
+    } else {
+      alert('Erreur lors de la commande. Veuillez réessayer.');
+    }
+  } catch (error) {
+    alert('Erreur de connexion au serveur.');
+    console.error(error);
+  }
+});
+  </script>
+</body>
+</html>
